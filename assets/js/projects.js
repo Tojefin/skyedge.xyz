@@ -2,33 +2,33 @@
 const projects = [
   {
     name: 'HalupaGuessr',
-    description: 'Игра по угадыванию цены аренды реальных квартир.',
+    description: 'Игра по угадыванию цены аренды реальных квартир',
     url: 'https://halupaguessr.skyedge.xyz/',
     icon: 'house'
   },
   {
     name: 'Kinofree',
-    description: 'Поисковик фильмов и сериалов.',
+    description: 'Поисковик фильмов и сериалов',
     url: 'https://kinofree.su/',
     repo: 'Tojefin/kinofree',
     icon: 'film'
   },
   {
     name: 'Gandalf Sax Online',
-    description: 'Синхронная трансляция танцующего Гендальфа.',
+    description: 'Синхронная трансляция танцующего Гендальфа',
     url: 'https://gandalf.skyedge.xyz/',
     repo: 'Tojefin/GandalfSaxOnline',
     icon: 'music'
   },
   {
     name: 'New Tab Redirect',
-    description: 'Расширение для замены стартовой страницы на свою.',
+    description: 'Расширение для замены стартовой страницы на свою',
     repo: 'Tojefin/NewTabRedirect',
     icon: 'tab'
   },
   {
     name: 'utab',
-    description: 'Стартовый экран для браузера.',
+    description: 'Стартовый экран для браузера',
     repo: 'Tojefin/utab',
     icon: 'grid'
   }
@@ -78,6 +78,7 @@ function render(id, items) {
         const github = `https://github.com/${item.repo}`;
         if (item.url) {
           badge.href = github;
+          badge.setAttribute('target', '_blank');
           badge.title = `${item.name} на GitHub`;
           link.after(badge);
         } else {
@@ -94,6 +95,7 @@ function render(id, items) {
       status.textContent = 'Скоро';
       link.lastElementChild.replaceWith(status);
     }
+    link.setAttribute('target', '_blank');
     list.append(row);
   }
 }
